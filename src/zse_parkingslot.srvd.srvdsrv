@@ -1,0 +1,4 @@
+@EndUserText.label: 'PARKING SLOT SDE'
+define service ZSE_PARKINGSLOT {
+  expose ZC_PARKINGSLOT;
+}

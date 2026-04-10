@@ -1,0 +1,40 @@
+@Metadata.layer: #CUSTOMER
+@UI: {
+  headerInfo: { 
+    typeName: 'Parking Slot', 
+    typeNamePlural: 'Parking Slots', 
+    title: { type: #STANDARD, value: 'SlotId' } 
+  }
+}
+annotate view ZC_PARKINGSLOT with
+{
+  @UI.facet: [ { id: 'idIdentification', 
+                 type: #IDENTIFICATION_REFERENCE, 
+                 label: 'Slot Details', 
+                 position: 10 } ]
+
+  @UI: { lineItem:       [ { position: 10, label: 'Slot ID' } ],
+         identification: [ { position: 10, label: 'Slot ID' } ],
+         selectionField: [ { position: 10 } ] }
+  SlotId;
+
+  @UI: { lineItem:       [ { position: 20, label: 'Vehicle Type' } ],
+         identification: [ { position: 20, label: 'Vehicle Type' } ],
+         selectionField: [ { position: 20 } ] }
+  VehicleType;
+
+  @UI: { lineItem:       [ { position: 30, label: 'Occupancy Status' }, 
+                           { type: #FOR_ACTION, dataAction: 'occupySlot', label: 'Assess & Occupy' } ],
+         identification: [ { position: 30, label: 'Occupancy Status' } ] }
+  IsOccupied;
+
+  @UI: { lineItem:       [ { position: 40, label: 'Priority Score' } ],
+         identification: [ { position: 40, label: 'Priority Score' } ] }
+  PriorityScore;
+  
+  @UI.hidden: true
+  SlotUuid;
+  
+  @UI.hidden: true
+  LastChangedAt;
+}

@@ -1,0 +1,20 @@
+projection;
+strict ( 2 );
+use draft;
+
+define behavior for ZC_PARKINGSLOT alias ParkingSlot
+{
+  use create;
+  use update;
+  use delete;
+
+  // --- Exposing Draft Actions to the UI ---
+  use action Edit;
+  use action Activate;
+  use action Discard;
+  use action Resume;
+  use action Prepare;
+
+  // --- Exposing Unique Functionality ---
+  use action occupySlot;
+}

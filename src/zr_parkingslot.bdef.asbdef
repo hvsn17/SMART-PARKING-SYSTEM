@@ -1,0 +1,45 @@
+managed implementation in class zbp_r_parkingslot unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZR_PARKINGSLOT alias ParkingSlot
+persistent table zdb_parking
+draft table zdb_parking_d
+lock master total etag LastChangedAt
+authorization master ( instance )
+etag master LastChangedAt
+{
+  create ( authorization : global );
+  update;
+  delete;
+
+  // --- Mandatory Draft Actions for Strict (2) ---
+  draft action Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+
+  draft determine action Prepare
+  {
+    // You can add validations here to check data before saving
+  }
+
+  // --- Unique Functionality ---
+  // Custom action for Smart Assessment
+  action ( features : instance ) occupySlot result [1] $self;
+
+  // Field characteristics
+  field ( numbering : managed, readonly ) SlotUuid;
+  field ( readonly ) LastChangedAt, PriorityScore;
+
+  // Mapping view fields to database columns
+  mapping for zdb_parking
+  {
+    SlotUuid      = slot_uuid;
+    SlotId        = slot_id;
+    VehicleType   = vehicle_type;
+    IsOccupied    = is_occupied;
+    PriorityScore = priority_score;
+    LastChangedAt = last_changed_at;
+  }
+}
